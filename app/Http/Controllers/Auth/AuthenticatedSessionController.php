@@ -33,10 +33,10 @@ class AuthenticatedSessionController extends Controller
         $user = Auth::user();
 
         if ($user && isset($user->usertype) && $user->usertype === 'admin') {
-            return redirect()->intended(route('admin.dashboard', absolute: false));
+            return redirect()->intended(route('home', absolute: false));
         }
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        return redirect()->intended(route('home', absolute: false));
     }
 
     /**
